@@ -13,7 +13,7 @@ The approximate Bayesian framework uses ABC-SMC to estimate the relative contrib
 
 Perhaps a better explanation is given by the following figure, taken from Hauffe et al. 2016 (full reference below)
 
-[[https://github.com/thijsjanzen/STEPCAM/Hauffe_scheme.png]]
+[[https://github.com/thijsjanzen/STEPCAM/blob/master/Hauffe_scheme.png]]
 
 ## Required data
 Although in typical use, the user will have his own data available, for clarity and portability, we will generate artificial data, and use that to perform STEPCAM. Using the function ```generate.Artificial.Data``` we generate a dataset, with 3 traits, 10 plots and 10 species:
