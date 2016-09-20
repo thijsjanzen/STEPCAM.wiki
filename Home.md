@@ -1,7 +1,6 @@
 The aim of this wiki page is to show the user how the workflow of STEPCAM looks like, and to provide a worked out example, with output. The majority of the content of the Wiki can also be found in the vignette of the package, on CRAN.
 
-## What is STEPCAM
-# What is STEPCAM?
+## What is STEPCAM?
 STEPCAM is a STEPwise Community Assembly Model, and aims to infer underlying processes driving community assembly. It is mainly suitable for researchers in the possession of the combination of abundance and trait data, and allows the researcher to infer  the relative contribution of Dispersal Assembly (DA), Habitat Filtering (HF) and Limiting Similarity (LS).
 Starting from the full species pool, STEPCAM removes species in stepwise function, in order to recover the trait-distribution observed in the focal community. 
 Choice of which species to remove depends on the relative contribution of dispersal assembly, habitat filtering, and limiting similary. 
@@ -48,7 +47,7 @@ To complete the construction of our artificial dataset, we have to set the abund
 ```
 We now have all the basic ingredients to start a STEPCAM analysis. What STEPCAM basically does, is pick a random combination of parameters (DA, HF, LS), and simulate the stepwise removal (especially for a high relative contribution of DA, the outcome can be very stochastic). After stepwise removal, the resulting species pool is used to estimate four trait-distribution summary statistics, which in turn are compared with the values obtained for the original data. If they are similar enough, the parameter combination is accepted, and the algorithm moves on. As you will see, the algorithm goes through a range of iterations. Each iteration, the threshold of similarity is lowered (e.g. the difference between the simulated and observed data has to be smaller). As the threshold is lowered, the acceptance rate often drops, and good results are best obtained for extremely low acceptance rates, if computation time permits.
 
-### Starting STEPCAM
+## Starting STEPCAM
 ```{r}
   output <- STEPCAM_ABC(data_abundances, data_species,
                         numParticles = 100, n_traits = 3, plot_number = 1,
