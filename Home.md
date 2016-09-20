@@ -1,8 +1,19 @@
-The aim of this wiki page is to show the user how the workflow of STEPCAM looks like, and to provide a worked out example, with output.
+The aim of this wiki page is to show the user how the workflow of STEPCAM looks like, and to provide a worked out example, with output. The majority of the content of the Wiki can also be found in the vignette of the package, on CRAN.
 
 ## What is STEPCAM
-STEPCAM is a STEPwise Community Assembly Model. STEPCAM uses approximate Bayesian computation in order to infer the relative contribution of Dispersal Assembly (DA), Habitat Filtering (HF) and Limiting Similarity (LS), based on the combination of abundance and trait data. Starting from the full species pool, STEPCAM removes species in stepwise function, in order to recover the trait-distribution observed in the focal community. Choice of which species to remove depends on the relative contribution of dispersal assembly, habitat filtering, and limiting similary. At a dispersal assembly removal step, a species is randomly selected inversely proportional to the abundance of the species across all communities. At a habitat filtering removal step, a species that is most dissimilar from the communities' optimal trait value is removed. At a limiting similarity removal step, a species that is most similar with the other remaining species is removed. 
-The approximate Bayesian framework uses ABC-SMC to estimate the relative contribution of DA, HF and LS. The output is a posterior distribution across the three paremeters of interest. 
+# What is STEPCAM?
+STEPCAM is a STEPwise Community Assembly Model, and aims to infer underlying processes driving community assembly. It is mainly suitable for researchers in the possession of the combination of abundance and trait data, and allows the researcher to infer  the relative contribution of Dispersal Assembly (DA), Habitat Filtering (HF) and Limiting Similarity (LS).
+Starting from the full species pool, STEPCAM removes species in stepwise function, in order to recover the trait-distribution observed in the focal community. 
+Choice of which species to remove depends on the relative contribution of dispersal assembly, habitat filtering, and limiting similary. 
+- At a dispersal assembly removal step, a species is randomly selected inversely proportional to the abundance of the species across all communities. 
+- At a habitat filtering removal step, a species that is most dissimilar from the communities' optimal trait value is removed. 
+- At a limiting similarity removal step, a species that is most similar with the other remaining species is removed. 
+
+The approximate Bayesian framework uses ABC-SMC to estimate the relative contribution of DA, HF and LS. The output is a posterior distribution across the three paremeters of interest.
+
+Perhaps a better explanation is given by the following figure, taken from Hauffe et al. 2016 (full reference below)
+
+[[https://github.com/thijsjanzen/STEPCAM/Hauffe_scheme.png]]
 
 ## Required data
 Although in typical use, the user will have his own data available, for clarity and portability, we will generate artificial data, and use that to perform STEPCAM. Using the function ```generate.Artificial.Data``` we generate a dataset, with 3 traits, 10 plots and 10 species:
@@ -54,3 +65,5 @@ TernPlot(output)
 
 Because we have only 2 species to remove, only a limited number of combinations of (DS, HF, LS) are possible, hence the low number of points in the ternaryplot. 
 
+### References
+Hauffe, Torsten, Christian Albrecht, and Thomas Wilke. Assembly processes of gastropod community change with horizontal and vertical zonation in ancient Lake Ohrid: a metacommunity speciation perspective. Biogeosciences 13.10 (2016): 2901-2911
