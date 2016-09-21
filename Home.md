@@ -62,7 +62,7 @@ TernPlot(output)
 ```
 ![ternaryplot](http://i.imgur.com/Juodhgz.png)
 
-Because we have only 2 species to remove, only a limited number of combinations of (DS, HF, LS) are possible, hence the low number of points in the ternaryplot. 
+Because we have only 2 species to remove, only a limited number of combinations of (DS, HF, LS) are possible, hence the low number of points in the ternaryplot. Please see the vignette on [plotting results](https://cran.r-project.org/web/packages/STEPCAM/vignettes/STEPCAM_plotting.html) for more information on plotting STEPCAM output. 
 
 ### References
 Hauffe, Torsten, Christian Albrecht, and Thomas Wilke. Assembly processes of gastropod community change with horizontal and vertical zonation in ancient Lake Ohrid: a metacommunity speciation perspective. Biogeosciences 13.10 (2016): 2901-2911
